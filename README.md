@@ -630,9 +630,9 @@ await Article.all(); // GET, then load into memory and render
   if the server rejects it, the old value is put back.
 * `update(partial)` maps server field names (`remoteName`) to local attribute names before assigning,
   so `resp.data` can be merged as-is.
-* loco-js-model stores every record it fetches with `add()` and diffs against `byId()`.
+* loco-js-model hands every record it fetches to `add()` and diffs against `byId()`, keeping no records itself.
   `Reactive` defines both, so fetched records (`find()` too) land in Simplicit's collection,
-  and `changes()` compares against the record there, not loco-js-model's `IdentityMap`;
+  and `changes()` compares against the record there;
   `applyChanges()` re-renders after applying them.
 
 `LocoReactive` isn't part of the package — copy it from `dev/`.
