@@ -45,9 +45,6 @@ export default class RestmoReactive extends Reactive(Base) {
     try {
       resp = await super.updateAttribute(attr);
     } catch (err) {
-      // restmo throws the Response on a 5xx, and fetch's TypeError when the
-      // request never reached the server. Neither settles into an `ok`, so put
-      // the old value back here and let the caller see the error.
       this.assignAttr(attr, previous);
       throw err;
     }
