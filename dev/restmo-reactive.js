@@ -1,9 +1,9 @@
 import { Reactive } from "Simplicit";
-import { Models } from "LocoModel";
+import { Models } from "Restmo";
 
 const { Base } = Models;
 
-export default class LocoReactive extends Reactive(Base) {
+export default class RestmoReactive extends Reactive(Base) {
   static get identity() {
     return this.name;
   }
@@ -41,7 +41,16 @@ export default class LocoReactive extends Reactive(Base) {
   async updateAttribute(attr, value = this[attr]) {
     const previous = this[attr];
     this.assignAttr(attr, value);
-    const resp = await super.updateAttribute(attr);
+    let resp;
+    try {
+      resp = await super.updateAttribute(attr);
+    } catch (err) {
+      // restmo throws the Response on a 5xx, and fetch's TypeError when the
+      // request never reached the server. Neither settles into an `ok`, so put
+      // the old value back here and let the caller see the error.
+      this.assignAttr(attr, previous);
+      throw err;
+    }
     if (resp.ok) this.rerender();
     else this.assignAttr(attr, previous);
     return resp;
