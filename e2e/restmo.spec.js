@@ -3,18 +3,20 @@ import { test, expect } from "@playwright/test";
 const card = (page, title) =>
   page.locator('[data-component="article-card"]', { hasText: title });
 
-test("loco page renders the seeded articles from the API", async ({ page }) => {
-  await page.goto("/loco");
+test("restmo page renders the seeded articles from the API", async ({
+  page,
+}) => {
+  await page.goto("/restmo");
 
   await expect(page.locator("#status")).toHaveText(/loaded \d+ from API/);
   await expect(card(page, "Simplicit is tiny")).toBeVisible();
   await expect(card(page, "Models drive views")).toBeVisible();
 });
 
-test("loco page rejects an invalid title before hitting the API", async ({
+test("restmo page rejects an invalid title before hitting the API", async ({
   page,
 }) => {
-  await page.goto("/loco");
+  await page.goto("/restmo");
   await expect(page.locator("#status")).toHaveText(/loaded \d+ from API/);
 
   const form = page.locator('[data-component="article-new"]');
@@ -25,8 +27,8 @@ test("loco page rejects an invalid title before hitting the API", async ({
   await expect(page.locator("#status")).toHaveText(/loaded \d+ from API/);
 });
 
-test("loco page does full CRUD through loco-js-model", async ({ page }) => {
-  await page.goto("/loco");
+test("restmo page does full CRUD through restmo", async ({ page }) => {
+  await page.goto("/restmo");
   await expect(page.locator("#status")).toHaveText(/loaded \d+ from API/);
 
   const title = `E2E article ${Date.now()}`;

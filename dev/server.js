@@ -48,16 +48,14 @@ app.delete("/api/articles/:id", (req, res) => {
   res.json({ ok: true });
 });
 
-app.get("/loco-reactive.js", (_, res) => {
-  res.type("js").sendFile(path.join(__dirname, "loco-reactive.js"));
+app.get("/restmo-reactive.js", (_, res) => {
+  res.type("js").sendFile(path.join(__dirname, "restmo-reactive.js"));
 });
 
-// TODO: loco-js-model 3 isn't on npm yet (2.x uses `success`, not `ok`),
-// so package.json installs it from GitHub branch `3`. Switch to "^3" once released.
-app.get("/loco-model.mjs", (_, res) => {
+app.get("/restmo.mjs", (_, res) => {
   const file = path.resolve(
     __dirname,
-    "../node_modules/loco-js-model/dist/loco-model.mjs",
+    "../node_modules/restmo/dist/restmo.mjs",
   );
   res.sendFile(file, (err) => {
     if (err)
@@ -65,7 +63,7 @@ app.get("/loco-model.mjs", (_, res) => {
         .status(404)
         .type("js")
         .send(
-          `throw new Error("loco-js-model build not found at ${file} — run 'npm install'.");`,
+          `throw new Error("restmo build not found at ${file} — run 'npm install'.");`,
         );
   });
 });

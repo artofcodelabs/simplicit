@@ -586,20 +586,23 @@ What `Reactive` expects from `Base`:
 `Reactive` only keeps memory and re-renders; it knows nothing about the server.
 To persist, wrap the base's server calls so memory changes only after the server accepts the write.
 
-[`dev/loco-reactive.js`](dev/loco-reactive.js) does this for [loco-js-model](https://github.com/locoframework/loco-js-model).
-It expects [loco-rails](https://github.com/locoframework/loco-rails)-style responses:
-`{ ok: true, data }` on success, `{ ok: false, errors }` on failure.
+[`dev/restmo-reactive.js`](dev/restmo-reactive.js) does this for [restmo](https://github.com/artofcodelabs/restmo) (1.1+).
+It expects restmo-style responses:
+`{ ok: true, data }` on success, `{ ok: false, errors }` on failure — at any status, so a `422` works.
+restmo's instance requests (`updateAttribute()`, `delete()`) reject with the `Response` on a 5xx,
+and on a body that isn't JSON (an HTML error page, an empty `404`);
+those arrive as a throw rather than an `ok` of `false`.
 
 ```javascript
 import { Reactive } from "simplicit";
-import { Models } from "loco-js-model";
+import { Models } from "restmo";
 
-class LocoReactive extends Reactive(Models.Base) {
+class RestmoReactive extends Reactive(Models.Base) {
   // identity, all, save, delete, updateAttribute, update, applyChanges —
-  // see dev/loco-reactive.js
+  // see dev/restmo-reactive.js
 }
 
-class Article extends LocoReactive {
+class Article extends RestmoReactive {
   static name = "Article";
   static components = [ArticleCard];
   static resources = { url: "/api/articles" };
@@ -627,16 +630,17 @@ await Article.all(); // GET, then load into memory and render
   so an invalid or rejected update never touches the in-memory record.
 * `updateAttribute()` sets the new value on the record itself, because that's what it sends.
   Nothing re-renders until the server accepts it;
-  if the server rejects it, the old value is put back.
+  the old value is put back if the server answers `{ ok: false }` or if the request throws
+  (a 5xx, a body that isn't JSON, or no response at all), and the throw is re-raised.
 * `update(partial)` maps server field names (`remoteName`) to local attribute names before assigning,
   so `resp.data` can be merged as-is.
-* loco-js-model hands every record it fetches to `add()` and diffs against `byId()`, keeping no records itself.
+* restmo hands every record it fetches to `add()` and diffs against `byId()`, keeping no records itself.
   `Reactive` defines both, so fetched records (`find()` too) land in Simplicit's collection,
   and `changes()` compares against the record there;
   `applyChanges()` re-renders after applying them.
 
-`LocoReactive` isn't part of the package — copy it from `dev/`.
-For a working CRUD page, see [`dev/loco.html`](dev/loco.html) (`npm start`, then open `/loco`).
+`RestmoReactive` isn't part of the package — copy it from `dev/`.
+For a working CRUD page, see [`dev/restmo.html`](dev/restmo.html) (`npm start`, then open `/restmo`).
 
 ## 🕹️ Controllers
 

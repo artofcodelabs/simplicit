@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>Simplicit + Loco-JS-Model — CRUD</title>
+  <title>Simplicit + restmo — CRUD</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 820px; margin: 2rem auto; }
     [data-component="article-card"] { border: 1px solid #ddd; border-radius: 6px; padding: .75rem 1rem; margin: .6rem 0; }
@@ -19,9 +19,9 @@
 </head>
 
 <body>
-  <h1>Simplicit + Loco-JS-Model — full CRUD</h1>
+  <h1>Simplicit + restmo — full CRUD</h1>
   <p>
-    <b>loco-js-model</b> talks to the server (XHR); <b>simplicit</b> holds the in-memory
+    <b>restmo</b> talks to the server (fetch); <b>simplicit</b> holds the in-memory
     collection and re-renders. One composed class: <code>class Article extends Reactive</code>.
   </p>
   <table class="muted">
@@ -49,15 +49,15 @@
     {
       "imports": {
         "Simplicit": "/simplicit.mjs",
-        "LocoModel": "/loco-model.mjs",
-        "loco-reactive": "/loco-reactive.js"
+        "Restmo": "/restmo.mjs",
+        "restmo-reactive": "/restmo-reactive.js"
       }
     }
   </script>
 
   <script type="module">
     import { start, Component } from "Simplicit";
-    import Reactive from "loco-reactive";
+    import Reactive from "restmo-reactive";
 
     const status = (msg) => (document.getElementById("status").textContent = msg);
 
