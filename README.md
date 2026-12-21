@@ -598,7 +598,7 @@ import { Reactive } from "simplicit";
 import { Models } from "restmo";
 
 class RestmoReactive extends Reactive(Models.Base) {
-  // identity, all, save, delete, updateAttribute, update, changes, applyChanges —
+  // identity, all, save, delete, updateAttribute, update, applyChanges —
   // see dev/restmo-reactive.js
 }
 
@@ -634,8 +634,9 @@ await Article.all(); // GET, then load into memory and render
   (a 5xx, a body that isn't JSON, or no response at all), and the throw is re-raised.
 * `update(partial)` maps server field names (`remoteName`) to local attribute names before assigning,
   so `resp.data` can be merged as-is.
-* `changes()` compares against the record in Simplicit's collection —
-  restmo's `Models.Base` keeps none of its own;
+* restmo hands every record it fetches to `add()` and diffs against `byId()`, keeping no records itself.
+  `Reactive` defines both, so fetched records (`find()` too) land in Simplicit's collection,
+  and `changes()` compares against the record there;
   `applyChanges()` re-renders after applying them.
 
 `RestmoReactive` isn't part of the package — copy it from `dev/`.
