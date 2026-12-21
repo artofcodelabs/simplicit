@@ -586,10 +586,10 @@ What `Reactive` expects from `Base`:
 `Reactive` only keeps memory and re-renders; it knows nothing about the server.
 To persist, wrap the base's server calls so memory changes only after the server accepts the write.
 
-[`dev/restmo-reactive.js`](dev/restmo-reactive.js) does this for [restmo](https://github.com/artofcodelabs/restmo) (1.1+).
+[`dev/restmo-reactive.js`](dev/restmo-reactive.js) does this for [restmo](https://github.com/artofcodelabs/restmo) (2+).
 It expects restmo-style responses:
 `{ ok: true, data }` on success, `{ ok: false, errors }` on failure — at any status, so a `422` works.
-restmo's instance requests (`updateAttribute()`, `delete()`) reject with the `Response` on a 5xx,
+Every call below rejects with the `Response` on a 5xx,
 and on a body that isn't JSON (an HTML error page, an empty `404`);
 those arrive as a throw rather than an `ok` of `false`.
 
